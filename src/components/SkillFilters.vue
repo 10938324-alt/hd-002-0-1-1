@@ -17,6 +17,16 @@ function updateFilter(filters, emit, key, value) {
 
 <template>
   <section class="panel filters-panel" aria-label="技能筛选">
+    <div class="search-field">
+      <label for="keyword-filter">关键词搜索</label>
+      <input
+        id="keyword-filter"
+        type="search"
+        :value="filters.keyword"
+        placeholder="输入技能名称、描述或想学内容"
+        @input="updateFilter(filters, $emit, 'keyword', $event.target.value)"
+      />
+    </div>
     <div>
       <label for="category-filter">技能类别</label>
       <select

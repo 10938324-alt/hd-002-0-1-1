@@ -1,8 +1,9 @@
 <script setup>
+import { computed } from 'vue';
 import { statusOptions } from '../data/options';
 import { getAverageRating, getReputationScore, getStatusLabel } from '../utils/skillMetrics';
 
-defineProps({
+const props = defineProps({
   skills: {
     type: Array,
     required: true,
@@ -11,9 +12,34 @@ defineProps({
     type: String,
     default: '',
   },
+  filters: {
+    type: Object,
+    default: null,
+  },
 });
 
 defineEmits(['select-skill']);
+
+const emptyStateMessage = computed(() => {
+  if (!props.filters) {
+    return '当前筛选下没有技能，调整条件后再试。';
+  }
+  const { keyword, category, area } = props.filters;
+  const conditions = [];
+  if (keyword.trim()) {
+    conditions.push(`关键词 "${keyword.trim()}"`);
+  }
+  if (category !== '全部') {
+    conditions.push(`类别 "${category}"`);
+  }
+  if (area !== '全部') {
+    conditions.push(`区域 "${area}"`);
+  }
+  if (conditions.length === 0) {
+    return '当前还没有技能，快去发布第一个吧！';
+  }
+  return `当前筛选组合下没有匹配项：${conditions.join('、')}。可以尝试调整关键词、类别或区域条件。`;
+});
 </script>
 
 <template>
@@ -23,7 +49,7 @@ defineEmits(['select-skill']);
       <h2>交换列表</h2>
     </div>
 
-    <div v-if="!skills.length" class="empty-state">当前筛选下没有技能，调整类别或区域后再试。</div>
+    <div v-if="!skills.length" class="empty-state">{{ emptyStateMessage }}</div>
 
     <button
       v-for="skill in skills"

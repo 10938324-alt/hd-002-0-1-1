@@ -36,7 +36,7 @@ const {
       <section class="market-column">
         <SkillFilters v-model:filters="filters" @reset="resetFilters" />
         <div class="content-grid">
-          <SkillList :skills="filteredSkills" :selected-id="selectedSkillId" @select-skill="selectSkill" />
+          <SkillList :skills="filteredSkills" :selected-id="selectedSkillId" :filters="filters" @select-skill="selectSkill" />
           <SkillDetail :skill="selectedSkill" @update-status="updateStatus" @add-review="addReview" />
         </div>
       </section>
